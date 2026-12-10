@@ -4,8 +4,10 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import Image from 'next/image';
 import { products } from '../data/products';
+import { useRouter } from 'next/router';
 
 export default function CartPage() {
+  const router = useRouter();
   const { items, updateQuantity, removeItem, subtotal, total, clear } = useCart();
 
   const getProduct = (id: string) => products.find(p => p.id === id);
@@ -85,7 +87,10 @@ export default function CartPage() {
                 Kosongkan
               </button>
 
-              <button className="px-6 py-2 bg-primary text-white rounded hover:bg-primary-700">
+              <button
+                onClick={() => router.push('/checkout')}
+                className="px-6 py-2 bg-primary text-white rounded hover:bg-primary-700"
+              >
                 Checkout
               </button>
             </div>
